@@ -1,0 +1,60 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body {
+    @apply bg-background text-text overflow-x-hidden antialiased h-full;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+@layer components {
+  /* Dark Panel Card */
+  .dark-panel {
+    @apply bg-surface border border-border transition-all duration-300;
+  }
+  
+  /* Primary Button */
+  .btn-primary {
+    @apply px-6 py-3 bg-primary text-background font-sans text-sm font-semibold hover:bg-primary-dim transition-colors duration-300 flex items-center justify-center gap-2;
+  }
+  
+  /* Outline / Secondary Button */
+  .btn-secondary {
+    @apply px-6 py-3 bg-transparent border border-border text-text font-sans text-sm font-semibold hover:bg-surface hover:border-muted transition-colors duration-300 flex items-center justify-center gap-2;
+  }
+  
+  /* Forms */
+  .input-field {
+    @apply w-full px-4 py-3 bg-surface border border-border text-text focus:border-primary focus:outline-none transition-colors duration-300 placeholder-muted font-sans;
+  }
+
+  /* Utility to hide scrollbar but allow scrolling inside panels */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Custom Minimal Scrollbar for general use */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-background;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-border;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-muted;
+}
